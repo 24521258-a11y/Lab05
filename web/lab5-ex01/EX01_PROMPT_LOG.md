@@ -33,3 +33,11 @@ Dùng từng khối theo thứ tự. Mỗi khối có thể gửi trực tiếp 
 ## P07 — T06 Push nhánh
 
 > Thực thi T06 khi code và tài liệu đã đối chiếu với WBS. Chạy git status, git log, git diff --check và xem diff với nhánh gốc. Đảm bảo không commit credential, node_modules, dist hoặc thay đổi sang phần dự báo. Xác nhận nhánh hiện tại tên `ex-0.1` và origin đúng https://github.com/24520637/STAT3013.Q21_Group03. Push bằng `git push -u origin ex-0.1`, sau đó dùng `git ls-remote --heads origin refs/heads/ex-0.1` kiểm SHA. Không force-push hoặc merge main. Báo branch URL, từng SHA chính, kết quả lint/test/build, số lỗi audit có bằng chứng và bước còn thiếu nếu GitHub từ chối.
+
+## Nhật ký thực thi P02–P06
+
+Yêu cầu bổ sung: dùng cấu trúc tài liệu của repo mẫu trên nhánh ex0.1, với các ví dụ failure riêng cho bài lab. Các biến thể chủ động gieo lỗi được chạy trong bản sao cô lập và ghi là mô phỏng. [Repo mẫu](https://github.com/Aquarista01/24520039-DangHoaiAn-Lab05/tree/ex0.1)
+
+- P02 tạo reducer và test. P03 nối provider và fixture kiểm render. P04 đồng bộ theme và kiểm bàn phím. P05 hoàn thiện demo, ghi số lượt render và lưu ảnh. Xem [WBS](TASK_DECOMPOSITION.md) để tra lệnh thực chạy và các commit tương ứng.
+- P06 chạy lại bộ kiểm thử và build, lưu kết quả trong [báo cáo kiểm thử](VERIFICATION_REPORT.md). [Audit](AI_FAILURE_AUDIT.md) ghi mã lỗi, diff và bằng chứng kiểm lại cho từng ca.
+- P07 đang chờ.
