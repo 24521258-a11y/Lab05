@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "test": "playwright test",
-    "test:unit": "node --test src/state/appReducer.test.js src/context/appContexts.test.js"
+    "test:unit": "node --test src/state/*.test.js src/context/appContexts.test.js"
   },
   "dependencies": {
     "react": "^19.3.1",

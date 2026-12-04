@@ -3,7 +3,8 @@ import { test } from 'node:test'
 import { appReducer, initialState } from './appReducer.js'
 
 test('starts on Reels in dark mode', () => {
-  assert.deepEqual(initialState, { theme: 'dark', activeTab: 'reels' })
+  const { theme, activeTab } = initialState
+  assert.deepEqual({ theme, activeTab }, { theme: 'dark', activeTab: 'reels' })
 })
 
 test('toggles theme in both directions and preserves the selected tab', () => {
@@ -12,7 +13,7 @@ test('toggles theme in both directions and preserves the selected tab', () => {
   const light = appReducer(dark, action)
 
   assert.notStrictEqual(light, dark)
-  assert.deepEqual(light, { theme: 'light', activeTab: 'evidence' })
+  assert.deepEqual(light, { ...dark, theme: 'light', activeTab: 'evidence' })
   assert.deepEqual(appReducer(Object.freeze(light), action), dark)
   assert.equal(dark.theme, 'dark')
 })

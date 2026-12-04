@@ -1,4 +1,15 @@
-export const initialState = { theme: 'dark', activeTab: 'reels' }
+import evidenceList from '../data/reels.json' with { type: 'json' }
+import { archiveReducer } from './archive.js'
+
+export const initialState = {
+  theme: 'dark',
+  activeTab: 'reels',
+  filterTag: '',
+  playerFilter: '',
+  currentPage: 1,
+  pageSize: 6,
+  evidenceList,
+}
 
 export function appReducer(state, action) {
   switch (action.type) {
@@ -12,6 +23,6 @@ export function appReducer(state, action) {
         ? state
         : { ...state, activeTab: action.tab }
     default:
-      return state
+      return archiveReducer(state, action)
   }
 }
