@@ -1,7 +1,10 @@
-# Lab 05 · Ex 0.1
+# Lab 05
 
-Demo React 19 về pure reducer, split context và đồng bộ theme.
+| Bài | Nhánh | Nội dung |
+| --- | --- | --- |
+| 0.1 | [ex-0.1](https://github.com/24521258-a11y/Lab05/tree/ex-0.1) | Reducer thuần, split context và theme |
+| 0.2 | [ex-0.2](https://github.com/24521258-a11y/Lab05/tree/ex-0.2) | Evidence archive, bộ lọc và phân trang |
+| 1.1 | [ex-1.1](https://github.com/24521258-a11y/Lab05/tree/ex-1.1) | Reels video và luồng ủng hộ |
+| 1.2 | [ex-1.2](https://github.com/24521258-a11y/Lab05/tree/ex-1.2) | REST API với cập nhật nguyên tử trên MongoDB |
 
-- [Mã nguồn và hướng dẫn chạy](web/lab5-ex01/README.md)
-- [Kết quả kiểm thử](web/lab5-ex01/VERIFICATION_REPORT.md)
-- [AI failure audit](web/lab5-ex01/AI_FAILURE_AUDIT.md)
+[Hướng dẫn Ex 0.1](web/lab5-ex01/README.md)
