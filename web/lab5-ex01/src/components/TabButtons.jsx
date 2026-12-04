@@ -5,10 +5,20 @@ export default function TabButtons() {
 
   return (
     <div role="group" aria-label="Chọn chế độ xem" className="view-controls">
-      <button type="button" onClick={() => dispatch({ type: 'SET_ACTIVE_TAB', tab: 'reels' })}>
+      <button
+        type="button"
+        aria-controls="active-view"
+        data-view="reels"
+        onClick={() => dispatch({ type: 'SET_ACTIVE_TAB', tab: 'reels' })}
+      >
         Reels
       </button>
-      <button type="button" onClick={() => dispatch({ type: 'SET_ACTIVE_TAB', tab: 'evidence' })}>
+      <button
+        type="button"
+        aria-controls="active-view"
+        data-view="evidence"
+        onClick={() => dispatch({ type: 'SET_ACTIVE_TAB', tab: 'evidence' })}
+      >
         Evidence
       </button>
     </div>

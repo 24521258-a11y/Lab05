@@ -2,18 +2,40 @@ import TabButtons from './components/TabButtons.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import { useAppState } from './context/appContexts.js'
 
+const views = {
+  reels: {
+    title: 'Reels',
+    description: 'Nội dung mẫu cho chế độ xem video ngắn.',
+  },
+  evidence: {
+    title: 'Evidence',
+    description: 'Nội dung mẫu cho chế độ xem danh sách bằng chứng.',
+  },
+}
+
 function ActiveView() {
   const { activeTab } = useAppState()
+  const { title, description } = views[activeTab]
 
-  return <h2>{activeTab === 'reels' ? 'Reels' : 'Evidence'}</h2>
+  return (
+    <section id="active-view" aria-labelledby="view-title" aria-live="polite" data-tab={activeTab}>
+      <h2 id="view-title">{title}</h2>
+      <p>{description}</p>
+    </section>
+  )
 }
 
 export default function App() {
   return (
-    <main>
-      <h1>Ex 0.1</h1>
-      <TabButtons />
-      <ThemeToggle />
+    <main className="desk">
+      <header>
+        <h1>Ex 0.1</h1>
+        <p>Pure Reducer &amp; Split Context</p>
+      </header>
+      <div className="toolbar">
+        <TabButtons />
+        <ThemeToggle />
+      </div>
       <ActiveView />
     </main>
   )

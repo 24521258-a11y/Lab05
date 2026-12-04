@@ -10,7 +10,7 @@ function DispatchIdentity() {
   const initialDispatch = useRef(dispatch)
 
   return (
-    <output aria-label="Dispatch identity">
+    <output id="active-view" aria-label="Dispatch identity">
       {activeTab}: {dispatch === initialDispatch.current ? 'stable' : 'changed'}
     </output>
   )
