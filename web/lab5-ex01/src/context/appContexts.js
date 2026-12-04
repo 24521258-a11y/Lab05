@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 
 export const AppStateContext = createContext(null)
 export const AppDispatchContext = createContext(null)
+export const ThemeContext = createContext(null)
 
 export function useAppState() {
   const state = useContext(AppStateContext)
@@ -17,4 +18,12 @@ export function useAppDispatch() {
     throw new Error('useAppDispatch must be used within an AppProvider')
   }
   return dispatch
+}
+
+export function useTheme() {
+  const theme = useContext(ThemeContext)
+  if (theme === null) {
+    throw new Error('useTheme must be used within an AppProvider')
+  }
+  return theme
 }

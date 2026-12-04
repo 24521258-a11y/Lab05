@@ -1,0 +1,30 @@
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #15191d;
+  --surface: #20262d;
+  --text: #f2f5f3;
+  --muted: #b0c0ba;
+  --border: #54645e;
+  --accent: #a2e7c6;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: #f8f9f6;
+  --surface: #fff;
+  --text: #1b2a24;
+  --muted: #455751;
+  --border: #82948b;
+  --accent: #186743;
+}
+
+body {
+  color: var(--text);
+  background: var(--background);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
