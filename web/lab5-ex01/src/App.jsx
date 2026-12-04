@@ -1,3 +1,4 @@
+import ReelsDemo from './components/ReelsDemo.jsx'
 import TabButtons from './components/TabButtons.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import { useAppState } from './context/appContexts.js'
@@ -18,9 +19,10 @@ function ActiveView() {
   const { title, description } = views[activeTab]
 
   return (
-    <section id="active-view" aria-labelledby="view-title" aria-live="polite" data-tab={activeTab}>
-      <h2 id="view-title">{title}</h2>
+    <section id="active-view" aria-labelledby="view-title" data-tab={activeTab}>
+      <h2 id="view-title" aria-live="polite">{title}</h2>
       <p>{description}</p>
+      {activeTab === 'reels' && <ReelsDemo />}
     </section>
   )
 }
