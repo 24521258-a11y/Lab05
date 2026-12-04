@@ -11,7 +11,7 @@ Thư mục lab là `web/lab5-ex01/`. Đường dẫn đầu ra trong bảng tín
 | T03 · Theme sync | T02 | `src/context/AppProvider.jsx`, `src/components/ThemeToggle.jsx`, `src/styles.css` | Mở demo, kiểm `dataset.theme` lúc mount và sau hai lần bấm là dark → light → dark. Đổi tab giữ theme. Dùng Tab và Space hoặc Enter để kiểm focus, kích hoạt và `aria-pressed`. Rà effect theo `[theme]` và subscription của nút. | DOM lệch state, đổi tab đảo theme, reducer chạm DOM hoặc nút thiếu hành vi truy cập. | `3f5d251` · `feat(ex01): sync accessible theme toggle` | Hoàn tất |
 | T04 · Demo và đo render | T03 | `src/App.jsx`, thành phần demo, CSS, `tests/demo.spec.js` và `evidence/demo-dark.png` | Chuyển Reels/Evidence và theme bằng chuột và bàn phím, kiểm không tràn ở 375 px. Đo từ baseline ổn định để xác nhận ThemeToggle cập nhật khi đổi theme và không cập nhật khi chỉ đổi tab. Đo riêng consumer chỉ dispatch. Lưu ảnh nếu browser hỗ trợ, hoặc lưu log/test kèm cách tái hiện. | View sai, tràn ngang, thao tác thất bại hoặc kết quả render không đạt/thiếu baseline. | `ac5a3e4` · `feat(ex01): complete demo and verify renders` | Hoàn tất |
 | T05 · Kiểm thử và audit | T04 | `AI_FAILURE_AUDIT.md`, `README.md`, `EX01_PROMPT_LOG.md`, `VERIFICATION_REPORT.md`, `TASK_DECOMPOSITION.md` | Chạy lint nếu có, build, reducer tests và thao tác demo. Rà code AI T01–T04, kiểm mutation/theme/render cascades. Ghi trước/sau cho từng lỗi. Nếu chưa đủ ba lỗi, kiểm thêm và ghi số thực. | Kiểm thử lỗi, thiếu bằng chứng bắt buộc, bỏ qua nhánh kiểm bổ sung khi thiếu ba lỗi hoặc tạo bằng chứng giả. | `89967a2` cho bản sửa test server và `docs(ex01): record verification and AI audit` cho tài liệu | Hoàn tất, ghi số lỗi quan sát thực tế |
-| T06 · Rà commit và push | T05 | Nhánh remote `ex-0.1` và bản ghi SHA/kết quả | Chạy `git status`, `git log`, `git diff --check` và xem diff với nhánh gốc. Kiểm đúng origin, sạch worktree, không có credential, `node_modules`, `dist` hay thay đổi đồ án dự báo. Chạy `git push -u origin ex-0.1` rồi đối chiếu SHA bằng `git ls-remote --heads origin refs/heads/ex-0.1`. | Sai nhánh/remote/phạm vi, push lỗi hoặc SHA khác nhau. | Dùng các commit đã rà, không cần commit rỗng. | Chờ P07 |
+| T06 · Rà commit và push | T05 | Nhánh remote `ex-0.1` và bản ghi SHA/kết quả | Chạy `git status`, `git log`, `git diff --check` và xem diff với nhánh gốc. Kiểm đúng origin, sạch worktree, không có credential, `node_modules`, `dist` hay thay đổi đồ án dự báo. Chạy `git push -u origin ex-0.1` rồi đối chiếu SHA bằng `git ls-remote --heads origin refs/heads/ex-0.1`. | Sai nhánh/remote/phạm vi, push lỗi hoặc SHA khác nhau. | Dùng các commit đã rà, không cần commit rỗng. | Hoàn tất |
 
 ## Nhật ký P00
 
@@ -41,3 +41,18 @@ Thư mục lab là `web/lab5-ex01/`. Đường dẫn đầu ra trong bảng tín
 | P06 | `npm ci`, `npm run test:unit`, `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm test`, `npm run build` | Xem [báo cáo kiểm thử](VERIFICATION_REPORT.md) và [audit](AI_FAILURE_AUDIT.md) cho kết quả cuối và các biến thể mô phỏng. |
 
 Tra SHA commit tài liệu P06 bằng `git log -1 --format=%H --fixed-strings --grep='docs(ex01): record verification and AI audit'`.
+
+## Nhật ký P07
+
+Đích xuất bản là `24521258-a11y/Lab05`, nhánh `ex-0.1`. Bản xuất giữ thư mục lab và thứ tự tám commit triển khai từ repo nguồn. SHA đổi vì cây và lịch sử của repo xuất bản chỉ chứa lab. README ở gốc dẫn tới hướng dẫn của lab.
+
+| SHA nguồn | SHA trên Lab05 | Nội dung |
+| --- | --- | --- |
+| `762a489` | `bc0627c` | `docs(ex01): add project rules, WBS and prompt log` |
+| `399a8d6` | `c92971d` | `chore(ex01): scaffold React 19 app` |
+| `055b3c8` | `7437839` | `feat(ex01): add pure app reducer` |
+| `7349647` | `b97d380` | `feat(ex01): split state and dispatch contexts` |
+| `89967a2` | `08054da` | `fix(ex01): shut down the browser test server cleanly` |
+| `3f5d251` | `5e2c458` | `feat(ex01): sync accessible theme toggle` |
+| `ac5a3e4` | `5a4b694` | `feat(ex01): complete demo and verify renders` |
+| `6a5ab1a` | `eeb23b7` | `docs(ex01): record verification and AI audit` |
