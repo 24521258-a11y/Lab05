@@ -1,4 +1,5 @@
-import { useEffect, useReducer, useState } from 'react'
+import SupportTools from '../tools/SupportTools.jsx'
+import { useCallback, useEffect, useReducer, useState } from 'react'
 import { postMessage, readMessages } from './chatApi.js'
 import { useRealtimeRoom } from './useRealtimeRoom.js'
 
@@ -10,7 +11,7 @@ function messagesReducer(messages, rows) {
   return [...map.values()].sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a._id.localeCompare(b._id))
 }
 
-export default function ChatRoom({ roomId, user, connect, tools }) {
+export default function ChatRoom({ roomId, user, connect }) {
   const [messages, mergeMessages] = useReducer(messagesReducer, [])
   const [connection, setConnection] = useState('connecting')
   const [error, setError] = useState('')
@@ -29,13 +30,19 @@ export default function ChatRoom({ roomId, user, connect, tools }) {
     return () => controller.abort()
   }, [roomId, user, connection])
 
+  const send = useCallback(async (text, signal) => {
+    const saved = await postMessage(user, roomId, text, signal)
+    mergeMessages([saved])
+    return saved
+  }, [user, roomId])
+
   async function submit(event) {
     event.preventDefault()
     if (pending || !draft.trim()) return
     setPending(true)
     setError('')
     try {
-      mergeMessages([await postMessage(user, roomId, draft.trim())])
+      await send(draft.trim())
       setDraft('')
     } catch (reason) {
       setError(reason.message)
@@ -60,7 +67,7 @@ export default function ChatRoom({ roomId, user, connect, tools }) {
         <button type="submit" disabled={pending || !draft.trim()}>Gửi</button>
       </form>
       {error && <p role="alert">{error}</p>}
-      {tools}
+      <SupportTools roomId={roomId} send={send} />
     </section>
   )
 }

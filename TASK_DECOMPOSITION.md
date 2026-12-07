@@ -1,7 +1,7 @@
-# WBS Ex 1.1
+# WBS · Ex 3.2
 
-| ID | Đầu ra | Kiểm tra | Trạng thái |
-| --- | --- | --- | --- |
-| R1 | 15 record, WebM, lưới cuộn snap | ffprobe và browser | Hoàn tất |
-| R2 | Phát duy nhất, reduced motion, nút ủng hộ | 2 bài kiểm thử Reels | Hoàn tất |
-| R3 | Adapter PATCH và tài liệu | Kiểm thử browser với API thật | Hoàn tất |
+| ID | Đầu ra | Xác minh |
+| --- | --- | --- |
+| C1 | Tool chat và dialog thoát an toàn | Từ chối, hủy, đổi phòng, 1 POST khi duyệt |
+| C2 | `public/llms.txt`, schema và hạn mức | GET discovery, HTTP 429 của backend |
+| C3 | Frontend và Change Stream trên cùng nhánh | Chromium với Pusher protocol mô phỏng, MongoDB replica set thật |

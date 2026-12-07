@@ -1,11 +1,7 @@
-# Kiểm thử Ex 1.1
+# Kiểm thử · Ex 3.2
 
-| Hạng mục | Kết quả |
-| --- | --- |
-| `npm run test:unit` | 7/7 |
-| `npm test` với Chromium | 7/7 |
-| `npm run build` | Đạt |
-| `ffprobe` | VP9 384 × 576, 60 fps, Opus |
-| `VITE_REELS_API=true REELS_API_TARGET=http://127.0.0.1:4402 npm test` | 1/1 với API Ex 1.2 và MongoDB cô lập |
-
-Bài tích hợp xác minh UI nhận count từ MongoDB sau một PATCH, rồi hiển thị lỗi 503 mà giữ nguyên count.
+Build Vite đạt. Chromium đạt 14/14 bài kiểm thử. Bộ test server đạt 5/5 trên MongoDB 7.0.24. Test giao thức dùng Pusher JS thật trong Chromium
+và máy chủ WebSocket mô phỏng. Chỉ có 1 kết nối đã đăng ký khi nhận lần lượt 20 tin.
+Escape, hủy tín hiệu, đổi phòng và click do script tạo không phát POST.
+Xác nhận bằng thao tác người dùng phát đúng một POST chứa nội dung đã xem.
+Token Firebase và máy chủ WebMCP của trình duyệt được mô phỏng khi kiểm thử.

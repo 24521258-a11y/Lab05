@@ -5,9 +5,12 @@ export function pusherConfigured() {
   return Boolean(import.meta.env.VITE_PUSHER_KEY && import.meta.env.VITE_PUSHER_CLUSTER)
 }
 
-export function connectPusher(user, signal) {
-  return new Pusher(import.meta.env.VITE_PUSHER_KEY, {
-    cluster: import.meta.env.VITE_PUSHER_CLUSTER,
+export function connectPusher(user, signal, {
+  key = import.meta.env.VITE_PUSHER_KEY,
+  cluster = import.meta.env.VITE_PUSHER_CLUSTER,
+} = {}) {
+  return new Pusher(key, {
+    cluster,
     forceTLS: true,
     enabledTransports: ['ws', 'wss'],
     disableStats: true,

@@ -1,18 +1,15 @@
-# Lab 05 · Ex 1.1 · Reels
+# Lab 05 · Ex 3.2 · Xác nhận trước khi gửi
 
-Luồng 15 record minh họa dùng WebM tự tạo, 60 fps. Video đủ 75% hiển thị được chọn để phát. Giao diện có điều khiển phát, tắt tiếng và ủng hộ. Reduced motion giữ chế độ phát thủ công.
+WebMCP chỉ đề xuất tin nhắn cho phòng hiện tại. Hộp thoại hiển thị nội dung và phòng trước khi gửi.
+
+Dùng Node 22.12+.
 
 ```sh
 cd web/lab5-ex01
 npm ci
 npm run dev
-npx playwright install chromium
-npm test
-npm run build
 ```
 
-Để nối API Ex 1.2, chạy server của nhánh đó và khởi động frontend với
-`VITE_REELS_API=true REELS_API_TARGET=http://127.0.0.1:4000 npm run dev`.
-Chế độ độc lập lưu lượt ủng hộ trong phiên hiển thị Reels.
+Để chạy chat trực tiếp, cấu hình Firebase/Pusher trong `web/lab5-ex01/.env` và khởi động `server/` theo [Ex 2.2](https://github.com/24521258-a11y/Lab05/tree/ex-2.2). Với trình duyệt có WebMCP, công cụ `sendSupportMessage` xuất hiện sau đăng nhập. Danh mục công cụ phục vụ tại `/llms.txt`. Xem [đối chiếu Lab 1–5](CURRICULUM_NOTES.md).
 
-[Kiểm thử](VERIFICATION_REPORT.md) · [Audit](AI_FAILURE_AUDIT.md) · [WBS](TASK_DECOMPOSITION.md)
+[Báo cáo kiểm thử](VERIFICATION_REPORT.md) · [AI failure audit](AI_FAILURE_AUDIT.md) · [WBS](TASK_DECOMPOSITION.md)
