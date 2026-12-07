@@ -102,3 +102,19 @@ body {
 
 .desk nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 .desk nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.evidence-tools { margin-top: 1.25rem; }
+.evidence-tools h3 { margin-bottom: .75rem; }
+.evidence-tools label { display: block; }
+.evidence-tools input {
+  width: min(100%, 18rem);
+  min-height: 44px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text);
+  border-radius: .35rem;
+  padding-inline: .5rem;
+  font: inherit;
+}
+.evidence-tools a { color: var(--accent); display: inline-grid; align-items: center; min-height: 44px; }
+.evidence-tools :is(input, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -1,3 +1,4 @@
+import EvidenceTools from './tools/EvidenceTools.jsx'
 import { Link } from 'react-router'
 import ReelsDemo from './components/ReelsDemo.jsx'
 import TabButtons from './components/TabButtons.jsx'
@@ -23,7 +24,7 @@ function ActiveView() {
     <section id="active-view" aria-labelledby="view-title" data-tab={activeTab}>
       <h2 id="view-title" aria-live="polite">{title}</h2>
       <p>{description}</p>
-      {activeTab === 'reels' && <ReelsDemo />}
+      {activeTab === 'reels' ? <ReelsDemo /> : <EvidenceTools />}
     </section>
   )
 }
