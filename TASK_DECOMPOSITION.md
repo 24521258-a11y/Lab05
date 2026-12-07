@@ -1,7 +1,7 @@
-# WBS Ex 1.1
+# WBS · Ex 2.1
 
-| ID | Đầu ra | Kiểm tra | Trạng thái |
-| --- | --- | --- | --- |
-| R1 | 15 record, WebM, lưới cuộn snap | ffprobe và browser | Hoàn tất |
-| R2 | Phát duy nhất, reduced motion, nút ủng hộ | 2 bài kiểm thử Reels | Hoàn tất |
-| R3 | Adapter PATCH và tài liệu | Kiểm thử browser với API thật | Hoàn tất |
+| ID | Đầu ra | Xác minh |
+| --- | --- | --- |
+| R1 | `src/chat/firebase.js`, `.env.example`, route /chat | Build và trạng thái thiếu cấu hình |
+| R2 | `useRealtimeRoom.js`, `pusherClient.js` | Nhận 20 tin, đổi phòng, unmount |
+| R3 | Composer và danh sách tin | URL, semantic form và vùng live |

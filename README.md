@@ -1,18 +1,15 @@
-# Lab 05 · Ex 1.1 · Reels
+# Lab 05 · Ex 2.1 · Realtime và Firebase
 
-Luồng 15 record minh họa dùng WebM tự tạo, 60 fps. Video đủ 75% hiển thị được chọn để phát. Giao diện có điều khiển phát, tắt tiếng và ủng hộ. Reduced motion giữ chế độ phát thủ công.
+Trang /chat dùng Firebase Modular SDK, React Router v7 và một kết nối Pusher theo phòng.
+
+Dùng Node 22.12+.
 
 ```sh
 cd web/lab5-ex01
 npm ci
 npm run dev
-npx playwright install chromium
-npm test
-npm run build
 ```
 
-Để nối API Ex 1.2, chạy server của nhánh đó và khởi động frontend với
-`VITE_REELS_API=true REELS_API_TARGET=http://127.0.0.1:4000 npm run dev`.
-Chế độ độc lập lưu lượt ủng hộ trong phiên hiển thị Reels.
+Sao chép `.env.example` sang `.env` trong thư mục app, điền cấu hình Firebase web và Pusher public key/cluster. Bật nhà cung cấp Google trong Firebase và cho phép domain frontend. Chạy API trên nhánh Ex 2.2. Vite chuyển /api đến localhost:4000.
 
-[Kiểm thử](VERIFICATION_REPORT.md) · [Audit](AI_FAILURE_AUDIT.md) · [WBS](TASK_DECOMPOSITION.md)
+[Báo cáo kiểm thử](VERIFICATION_REPORT.md) · [AI failure audit](AI_FAILURE_AUDIT.md) · [WBS](TASK_DECOMPOSITION.md)

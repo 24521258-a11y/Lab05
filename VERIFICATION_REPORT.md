@@ -1,11 +1,6 @@
-# Kiểm thử Ex 1.1
+# Kiểm thử · Ex 2.1
 
-| Hạng mục | Kết quả |
-| --- | --- |
-| `npm run test:unit` | 7/7 |
-| `npm test` với Chromium | 7/7 |
-| `npm run build` | Đạt |
-| `ffprobe` | VP9 384 × 576, 60 fps, Opus |
-| `VITE_REELS_API=true REELS_API_TARGET=http://127.0.0.1:4402 npm test` | 1/1 với API Ex 1.2 và MongoDB cô lập |
-
-Bài tích hợp xác minh UI nhận count từ MongoDB sau một PATCH, rồi hiển thị lỗi 503 mà giữ nguyên count.
+`npm run build` đạt. `npm test` với Chromium hệ thống đạt 9/9.
+Fixture StrictMode xử lý hai đợt 20 tin và giữ đúng một kết nối hữu hiệu. Đổi phòng
+thay kết nối, unmount đóng kết nối. Đã kiểm trạng thái khi thiếu cấu hình ở /chat.
+Firebase Google và Pusher cloud cần tài khoản dịch vụ để chạy trực tiếp.
