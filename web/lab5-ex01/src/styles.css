@@ -99,3 +99,6 @@ body {
   margin: 0;
   font-size: 1.5rem;
 }
+
+.desk nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+.desk nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

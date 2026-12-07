@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import ReelsDemo from './components/ReelsDemo.jsx'
 import TabButtons from './components/TabButtons.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
@@ -39,6 +40,7 @@ export default function App() {
         <ThemeToggle />
       </div>
       <ActiveView />
+      <nav aria-label="Điều hướng"><Link to="/chat">Chat trực tiếp</Link></nav>
     </main>
   )
 }

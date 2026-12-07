@@ -13,8 +13,11 @@
     "test:unit": "node --test src/state/appReducer.test.js src/context/appContexts.test.js"
   },
   "dependencies": {
+    "firebase": "^12.19.0",
+    "pusher-js": "^8.6.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
