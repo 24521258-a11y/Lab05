@@ -1,6 +1,17 @@
-# Audit Ex 1.1
+# AI failure audit · Ex 2.2
 
-Ca mô phỏng trong bản sao. Bỏ vòng lặp `if (id !== target) video.pause()` trong
-effect của `useReelPlayback.js`. Khi cuộn sang reel thứ hai, Chromium báo video
-trước vẫn phát (`paused: false` thay vì `true`). Khôi phục vòng lặp và chạy lại
-`npm test -- tests/reels.spec.js --grep 'one eligible'`. Kết quả 1/1.
+## Lỗi quan sát được — API của ChangeStream
+
+Yêu cầu là dùng MongoDB Change Streams trên kết nối Mongoose 8 và chờ stream sẵn sàng trước khi nhận POST. Bản đầu đặt `stream = Message.watch(pipeline, options)`, rồi gọi `await stream.tryNext()`.
+
+`npm test` trên MongoDB 7.0.24 báo `TypeError: stream.tryNext is not a function`. Wrapper do Mongoose trả về không có giao diện iterator của MongoDB driver.
+
+```diff
+- stream = Message.watch(pipeline, options)
++ stream = Message.db.db.collection(Message.collection.name).watch(pipeline, options)
+```
+
+Dùng collection của driver trên chính kết nối Mongoose cho luồng watch. Model Mongoose vẫn đảm nhiệm schema và truy vấn REST.
+
+Kiểm lại `MONGOMS_DOWNLOAD_DIR=<cache> npm test` đạt 5/5. Test replica set xác
+nhận publish đúng ID và khôi phục luồng sau lỗi truyền thử nghiệm.
