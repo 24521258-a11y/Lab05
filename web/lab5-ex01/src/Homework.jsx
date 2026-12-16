@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import Review from './tools/Review.jsx'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import ReelsFeed from './components/ReelsFeed.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
@@ -39,8 +40,8 @@ export default function Homework() {
       if (unsubscribe) unsubscribe()
     }
   }, [])
-  const filtered = rows.filter(row => (!player || row.player === player)
-    && (!stage || row.tournamentStage === stage))
+  const filtered = useMemo(() => rows.filter(row => (!player || row.player === player)
+    && (!stage || row.tournamentStage === stage)), [rows, player, stage])
 
   async function endorse(id) {
     if (live) {
@@ -75,6 +76,7 @@ export default function Homework() {
     <div className="workspace">
       {filtered.length ? <ReelsFeed key={player + '/' + stage} items={filtered} onEndorse={endorse} />
         : <p>Không có clip phù hợp.</p>}
+      {filtered.length > 0 && <Review key={player + stage} rows={filtered} />}
     </div>
   </main>
 }
