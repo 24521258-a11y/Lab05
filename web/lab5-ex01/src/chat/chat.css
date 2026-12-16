@@ -18,3 +18,19 @@
   padding: .5rem;
 }
 .chat :is(a, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.desk.chat {max-width:64rem; padding-block:2rem}
+.rooms {container-type:inline-size; margin-top:1.5rem}
+.room-grid {display:grid;grid-template-columns:14rem minmax(0,1fr); gap:1.5rem}
+.room-grid h2 {margin:0}
+.room-grid > div {min-width:0}
+#channels button {width:100%;text-align:left;margin-bottom:.5rem}
+#channels button[aria-pressed=true] {color:var(--accent);border-color:var(--accent)}
+.chat-messages {padding:0;list-style:none}
+.chat-messages li {background:var(--surface);border-radius:.6rem;margin:.5rem 0;padding:.8rem}
+.chat textarea {width:100%}
+.drawer {display:none}
+@container (max-width:600px) {
+  .drawer {display:block;margin-bottom:.75rem}
+  .room-grid {grid-template-columns:minmax(0,1fr)}
+  #channels[data-open=false] {display:none}
+}

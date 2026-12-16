@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import ThemeToggle from '../components/ThemeToggle.jsx'
 import { createAuthSession } from './firebase.js'
 import { connectPusher, pusherConfigured } from './pusherClient.js'
-import ChatRoom from './ChatRoom.jsx'
+import Rooms from './Rooms.jsx'
 import './chat.css'
 
 export default function ChatPage() {
@@ -20,17 +20,17 @@ export default function ChatPage() {
 
   return (
     <main className="desk chat">
-      <nav aria-label="Điều hướng"><Link to="/">Evidence Desk</Link></nav>
+      <nav aria-label="Điều hướng"><Link to="/">Evidence Desk</Link> · <Link to="/homework">Kho video</Link></nav>
       <h1>Chat trực tiếp</h1>
       <ThemeToggle />
       {!session || !pusherConfigured()
-        ? <p role="status">Cần cấu hình Firebase và Pusher để chạy chat.</p>
+        ? <><p role="status">Cần cấu hình Firebase và Pusher để chạy chat.</p><Rooms /></>
         : user === undefined
           ? <p role="status">Đang kiểm tra đăng nhập</p>
           : user
             ? <>
               <button type="button" onClick={() => run('signOut')}>Đăng xuất</button>
-              <ChatRoom key={user.uid} user={user} connect={connect} roomId="lobby" />
+              <Rooms key={user.uid} user={user} connect={connect} />
             </>
             : <button type="button" onClick={() => run('signIn')}>Đăng nhập Google</button>}
       {error && <p role="alert">{error}</p>}
