@@ -1,3 +1,4 @@
+import { signatureService } from './signatures.js'
 import mongoose from 'mongoose'
 import { once } from 'node:events'
 import { createApp } from './app.js'
@@ -16,14 +17,17 @@ const connection = await mongoose.createConnection(mongoUri, { serverSelectionTi
 let server
 let closeStream
 try {
+  const Reel = reelModel(connection)
+  let sign
   let chatRouter
   if (process.env.CHAT_ENABLED === 'true') {
     const Message = messageModel(connection)
     const services = createChatServices()
+    sign = await signatureService(Reel, services.verifyToken)
     closeStream = await startMessageStream(Message, services.broadcast)
     chatRouter = createChatRouter({ Message, ...services })
   }
-  server = createApp(reelModel(connection), { clientOrigin, chatRouter }).listen(port, '127.0.0.1')
+  server = createApp(Reel, { clientOrigin, chatRouter, sign }).listen(port, '127.0.0.1')
   await once(server, 'listening')
 } catch (error) {
   await closeStream?.()

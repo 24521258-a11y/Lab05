@@ -38,6 +38,7 @@ export default function ReelCard({ item, onEndorse, playback }) {
       <video ref={registerVideo} src={item.videoUrl} muted={muted} loop playsInline
         preload="metadata" aria-label={`Video minh họa ${item.title}`}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <div className="hud">MẪU · {item.fps} fps · {item.verticalRecoilDeg}° · Δ {item.syncOffsetMs ?? "—"} ms</div>
       <div className="reel-overlay">
         <h3>{item.title}</h3>
         <p>{item.player} · {item.tag} · {item.tournamentStage}</p>

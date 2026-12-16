@@ -41,7 +41,7 @@ export default function App() {
         <ThemeToggle />
       </div>
       <ActiveView />
-      <nav aria-label="Điều hướng"><Link to="/chat">Chat trực tiếp</Link></nav>
+      <nav aria-label="Điều hướng"><Link to="/homework">Homework</Link> · <Link to="/chat">Chat trực tiếp</Link></nav>
     </main>
   )
 }

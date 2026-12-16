@@ -9,6 +9,7 @@ const schema = new Schema({
   tournamentStage: textField(80),
   description: textField(400),
   videoUrl: { ...textField(200), match: /^\/media\/[a-z0-9._-]+\.webm$/i },
+  syncOffsetMs: { type: Number, default: null },
   fps: { type: Number, required: true, min: 1, max: 240, validate: Number.isInteger },
   verticalRecoilDeg: { type: Number, required: true, min: 0, max: 90 },
   endorsements: { type: Number, required: true, default: 0, min: 0, validate: Number.isSafeInteger },

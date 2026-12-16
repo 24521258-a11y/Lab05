@@ -1,0 +1,22 @@
+.desk.homework {max-width: 68rem; padding-top: 1.5rem}
+.homework nav, .filters {display:flex; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.4rem}
+.homework nav a:first-child {margin-right:auto; font-weight:700}
+.homework h1 {font-size:clamp(2.2rem,5vw,3.5rem)}
+.filters {margin-top:1rem; align-items:end}
+.homework label {display:grid; gap:.3rem; color:var(--muted)}
+.homework select, .homework textarea {font:inherit; color:var(--text); background:var(--surface); padding:.55rem; min-height:44px; border:1px solid var(--border); border-radius:.5rem; max-width:100%}
+.filters output {padding:.6rem; color:var(--accent)}
+.workspace {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:1.5rem}
+.homework .reel-feed {margin:0; height:100dvh; max-width:100%; width:100%}
+.homework .reel-overlay {border:1px solid #49616a}
+.homework .reel-overlay p {color:#d2ede3}
+.homework .reel-card {min-height:100%; align-content:space-between}
+.hud {background:#102126ed; color:#9af7cd; padding:.75rem; border-radius:.4rem; font: 600 .9rem/1.6 monospace}
+.workspace section {min-width:0; align-self:start; padding:1.25rem; border:1px solid var(--border); border-radius:1rem}
+.workspace h2 {margin:0 0 1rem}
+.workspace section > * {margin-bottom:1rem}
+.workspace section button {color:var(--accent)}
+.homework dialog {color:var(--text); background:var(--surface); max-width:min(90%,28rem); border:1px solid var(--border); border-radius:1rem}
+.homework dialog::backdrop {background:#050e12bd}
+.homework dialog button {margin:1rem .5rem 0 0}
+.homework :focus-visible {outline:3px solid var(--accent); outline-offset:2px}

@@ -1,3 +1,5 @@
+import Homework from './Homework.jsx'
+
 import { lazy, StrictMode, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { createRoot } from 'react-dom/client'
@@ -14,6 +16,7 @@ createRoot(document.getElementById('root')).render(
         <Suspense fallback={<p role="status">Đang tải…</p>}>
           <Routes>
             <Route path="/" element={<App />} />
+            <Route path="/homework" element={<Homework />} />
             <Route path="/chat" element={<ChatPage />} />
           </Routes>
         </Suspense>

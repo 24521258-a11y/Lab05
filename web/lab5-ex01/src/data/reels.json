@@ -9,7 +9,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 0.7,
-    "endorsements": 0
+    "endorsements": 0,
+    "syncOffsetMs": 0
   },
   {
     "_id": "000000000000000000000002",
@@ -21,7 +22,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 0.83,
-    "endorsements": 1
+    "endorsements": 1,
+    "syncOffsetMs": 12
   },
   {
     "_id": "000000000000000000000003",
@@ -33,7 +35,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 0.96,
-    "endorsements": 2
+    "endorsements": 2,
+    "syncOffsetMs": -8
   },
   {
     "_id": "000000000000000000000004",
@@ -45,7 +48,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 1.09,
-    "endorsements": 3
+    "endorsements": 3,
+    "syncOffsetMs": 0
   },
   {
     "_id": "000000000000000000000005",
@@ -57,7 +61,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 1.22,
-    "endorsements": 4
+    "endorsements": 4,
+    "syncOffsetMs": 12
   },
   {
     "_id": "000000000000000000000006",
@@ -69,7 +74,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 1.35,
-    "endorsements": 0
+    "endorsements": 0,
+    "syncOffsetMs": -8
   },
   {
     "_id": "000000000000000000000007",
@@ -81,7 +87,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 1.48,
-    "endorsements": 1
+    "endorsements": 1,
+    "syncOffsetMs": 0
   },
   {
     "_id": "000000000000000000000008",
@@ -93,7 +100,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 1.61,
-    "endorsements": 2
+    "endorsements": 2,
+    "syncOffsetMs": 12
   },
   {
     "_id": "000000000000000000000009",
@@ -105,7 +113,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 1.74,
-    "endorsements": 3
+    "endorsements": 3,
+    "syncOffsetMs": -8
   },
   {
     "_id": "00000000000000000000000a",
@@ -117,7 +126,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 1.87,
-    "endorsements": 4
+    "endorsements": 4,
+    "syncOffsetMs": 0
   },
   {
     "_id": "00000000000000000000000b",
@@ -129,7 +139,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 2.0,
-    "endorsements": 0
+    "endorsements": 0,
+    "syncOffsetMs": 12
   },
   {
     "_id": "00000000000000000000000c",
@@ -141,7 +152,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 2.13,
-    "endorsements": 1
+    "endorsements": 1,
+    "syncOffsetMs": -8
   },
   {
     "_id": "00000000000000000000000d",
@@ -153,7 +165,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 2.26,
-    "endorsements": 2
+    "endorsements": 2,
+    "syncOffsetMs": 0
   },
   {
     "_id": "00000000000000000000000e",
@@ -165,7 +178,8 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 2.39,
-    "endorsements": 3
+    "endorsements": 3,
+    "syncOffsetMs": 12
   },
   {
     "_id": "00000000000000000000000f",
@@ -177,6 +191,7 @@
     "videoUrl": "/media/trace.webm",
     "fps": 60,
     "verticalRecoilDeg": 2.52,
-    "endorsements": 4
+    "endorsements": 4,
+    "syncOffsetMs": -8
   }
 ]

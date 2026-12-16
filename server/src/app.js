@@ -3,7 +3,7 @@ import express from 'express'
 
 const idPattern = /^[a-f\d]{24}$/i
 
-export function createApp(Reel, { clientOrigin = 'http://localhost:5173', logger = console, chatRouter } = {}) {
+export function createApp(Reel, { clientOrigin = 'http://localhost:5173', logger = console, chatRouter, sign } = {}) {
   const app = express()
   app.disable('x-powered-by')
   app.use(cors({ origin: clientOrigin, methods: ['GET', 'PATCH', 'POST'] }))
@@ -28,6 +28,11 @@ export function createApp(Reel, { clientOrigin = 'http://localhost:5173', logger
   app.get('/api/v2/reels/:id', validateId, async (req, res) => {
     sendReel(res, await Reel.findById(req.params.id).lean())
   })
+
+  if (sign) {
+    app.post('/api/v2/reels/:id/signatures', validateId, sign)
+    app.patch('/api/v2/reels/:id/endorse', validateId, sign)
+  }
 
   app.patch('/api/v2/reels/:id/endorse', validateId, async (req, res) => {
     const body = req.body
