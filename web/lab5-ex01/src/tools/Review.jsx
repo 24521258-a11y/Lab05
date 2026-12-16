@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { textResult, useBrowserTool } from './useBrowserTool.js'
 
-function buildTools(rows, save) {
-  let reads = []
+function buildTools(rows, save, reads) {
   function define(name, description, readOnlyHint, run) {
     return {
       name, description,
@@ -17,9 +16,9 @@ function buildTools(rows, save) {
         if (!row || Object.keys(input).length !== 1) throw new Error('Invalid reel')
         if (readOnlyHint) {
           const now = Date.now()
-          reads = reads.filter(time => time > now - 60000)
-          if (reads.length >= 100) throw new Error('Read limit reached')
-          reads.push(now)
+          reads.current = reads.current.filter(time => time > now - 60000)
+          if (reads.current.length >= 100) throw new Error('Read limit reached')
+          reads.current.push(now)
         }
         return textResult(run(row, signal))
       },
@@ -45,11 +44,10 @@ function buildTools(rows, save) {
   ]
 }
 
-export default function Review({ rows }) {
+export default function Review({ rows, draft, save, reads }) {
   const [id, select] = useState('')
-  const [draft, save] = useState('')
   const [result, show] = useState('')
-  const tools = useMemo(() => buildTools(rows, save), [rows])
+  const tools = useMemo(() => buildTools(rows, save, reads), [rows, save, reads])
   const lookup = useBrowserTool(tools[0])
   const timeline = useBrowserTool(tools[1])
   const appeal = useBrowserTool(tools[2])

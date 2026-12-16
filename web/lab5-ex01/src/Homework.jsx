@@ -1,5 +1,5 @@
 import Review from './tools/Review.jsx'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import ReelsFeed from './components/ReelsFeed.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
@@ -27,6 +27,8 @@ export default function Homework() {
   const [stage, setStage] = useState('')
   const [user, setUser] = useState(null)
   const [error, setError] = useState('')
+  const reads = useRef([])
+  const [draft, save] = useState('')
   const [signed, setSigned] = useState([])
   useEffect(() => {
     if (!live) return
@@ -76,7 +78,7 @@ export default function Homework() {
     <div className="workspace">
       {filtered.length ? <ReelsFeed key={player + '/' + stage} items={filtered} onEndorse={endorse} />
         : <p>Không có clip phù hợp.</p>}
-      {filtered.length > 0 && <Review key={player + stage} rows={filtered} />}
+      {filtered.length > 0 && <Review key={player + stage} rows={filtered} reads={reads} save={save} draft={draft} />}
     </div>
   </main>
 }

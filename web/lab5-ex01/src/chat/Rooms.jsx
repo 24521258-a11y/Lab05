@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import ChatRoom from './ChatRoom.jsx'
 
 const rooms = { appeal: 'Community Appeal Hub', debate: 'Hẹn Hò Nhưng Không Yêu' }
 
 export default function Rooms({ user, connect }) {
+  const drawer = useRef(null)
   const [room, switchRoom] = useState('appeal')
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState({ appeal: [], debate: [] })
@@ -17,7 +18,7 @@ export default function Rooms({ user, connect }) {
     form.reset()
   }
   return <section className="rooms">
-    <button className="drawer" aria-controls="channels" aria-expanded={open}
+    <button ref={drawer} className="drawer" aria-controls="channels" aria-expanded={open}
       onClick={() => setOpen(!open)}>Chọn phòng</button>
     <div className="room-grid">
       <div id="channels" data-open={open}>
@@ -25,6 +26,7 @@ export default function Rooms({ user, connect }) {
           <button key={id} aria-pressed={id === room} onClick={() => {
             switchRoom(id)
             setOpen(false)
+            if (open) drawer.current.focus()
           }}>{name}</button>)}
       </div>
       <div>
